@@ -87,6 +87,7 @@ function StoreStatus({ delay = 0 }: { delay?: number }) {
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>('home');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [showCookieBanner, setShowCookieBanner] = useState(() => !localStorage.getItem('cookie_consent'));
   const phoneNumber = "2610337793";
   const mapsLink = "https://maps.app.goo.gl/kHX1QCvAuRRi2D4S9";
   const address = "Ανθείας 205, Πάτρα 263 32";
@@ -376,6 +377,39 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Cookie Consent Banner */}
+      <AnimatePresence>
+        {showCookieBanner && (
+          <motion.div
+            initial={{ y: 100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 100, opacity: 0 }}
+            transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+            className="fixed bottom-0 left-0 right-0 z-[200] p-4 sm:p-6"
+          >
+            <div className="max-w-2xl mx-auto bg-zinc-900/95 backdrop-blur-md border border-zinc-700/60 rounded-2xl px-5 py-4 shadow-2xl flex flex-col sm:flex-row items-center gap-4">
+              <p className="text-zinc-300 text-sm flex-1 text-center sm:text-left">
+                Χρησιμοποιούμε cookies για καλύτερη εμπειρία.
+              </p>
+              <div className="flex items-center gap-3 shrink-0">
+                <button
+                  onClick={() => { localStorage.setItem('cookie_consent', 'rejected'); setShowCookieBanner(false); }}
+                  className="px-4 py-2 rounded-full text-sm font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-white transition-colors border border-zinc-700"
+                >
+                  Απόρριψη
+                </button>
+                <button
+                  onClick={() => { localStorage.setItem('cookie_consent', 'accepted'); setShowCookieBanner(false); }}
+                  className="px-4 py-2 rounded-full text-sm font-semibold bg-primary hover:bg-orange-400 text-white transition-colors shadow-lg shadow-primary/30"
+                >
+                  Αποδοχή
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
