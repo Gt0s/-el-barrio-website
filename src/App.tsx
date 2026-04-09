@@ -50,7 +50,7 @@ function getStoreStatus() {
   return { isOpen: false, diffHours, diffMinutes };
 }
 
-function StoreStatus() {
+function StoreStatus({ delay = 0 }: { delay?: number }) {
   const [status, setStatus] = useState(getStoreStatus());
 
   useEffect(() => {
@@ -62,7 +62,7 @@ function StoreStatus() {
 
   if (status.isOpen) {
     return (
-      <motion.div variants={fadeIn} initial="initial" animate="animate" className="flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm mb-8 shadow-lg shadow-black/20">
+      <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ duration: 0.6, delay }} className="flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm mb-8 shadow-lg shadow-black/20">
         <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
@@ -73,7 +73,7 @@ function StoreStatus() {
   }
 
   return (
-    <motion.div variants={fadeIn} initial="initial" animate="animate" className="flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm mb-8 shadow-lg shadow-black/20">
+    <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ duration: 0.6, delay }} className="flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm mb-8 shadow-lg shadow-black/20">
       <span className="relative flex h-2.5 w-2.5">
         <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-500"></span>
       </span>
@@ -134,9 +134,9 @@ export default function App() {
                 { id: 'about', label: 'Σχετικά με εμάς' },
                 { id: 'reviews', label: 'Κριτικές' }
               ].map((item) => (
-                <button 
+                <button
                   key={item.id}
-                  onClick={() => setActiveTab(item.id as Tab)} 
+                  onClick={() => setActiveTab(item.id as Tab)}
                   className={`relative py-1 transition-colors ${activeTab === item.id ? 'text-white' : 'text-zinc-300 hover:text-primary'}`}
                 >
                   {item.label}
@@ -187,12 +187,12 @@ export default function App() {
                   { id: 'about', label: 'Σχετικά με εμάς' },
                   { id: 'reviews', label: 'Κριτικές' }
                 ].map((item) => (
-                  <button 
+                  <button
                     key={item.id}
                     onClick={() => {
                       setActiveTab(item.id as Tab);
                       setIsMobileMenuOpen(false);
-                    }} 
+                    }}
                     className={`text-left py-2 transition-colors ${activeTab === item.id ? 'text-primary' : 'text-zinc-300 hover:text-white'}`}
                   >
                     {item.label}
@@ -245,11 +245,11 @@ export default function App() {
                 <span>Premium Street Food in Patra</span>
               </motion.div>
               
-              <motion.h1 variants={fadeIn} initial="initial" animate="animate" className="mb-8 flex justify-center">
+              <motion.h1 variants={fadeIn} initial="initial" animate="animate" transition={{ duration: 0.6, delay: 0 }} className="mb-8 flex justify-center">
                 <Logo className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl items-center" />
               </motion.h1>
 
-              <motion.div variants={fadeIn} initial="initial" animate="animate" className="flex items-center justify-center gap-3 px-5 py-2.5 rounded-full bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm mb-4 shadow-lg shadow-black/20">
+              <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ duration: 0.6, delay: 0.3 }} className="flex items-center justify-center gap-3 px-5 py-2.5 rounded-full bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm mb-4 shadow-lg shadow-black/20">
                 <div className="flex items-center gap-1">
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 text-primary fill-primary" />
@@ -261,14 +261,14 @@ export default function App() {
                 </div>
               </motion.div>
 
-              <StoreStatus />
+              <StoreStatus delay={0.6} />
               
               <motion.p 
                 className="text-lg md:text-xl text-[#F5F5F5] mb-8 max-w-2xl mx-auto text-center leading-relaxed px-4 select-none bg-transparent border-none outline-none transparent-bg-fix"
                 style={{ background: 'transparent', backgroundColor: 'transparent' }}
                 variants={{
-                  initial: { opacity: 1 },
-                  animate: { opacity: 1, transition: { staggerChildren: 0.015 } }
+                  initial: { opacity: 0 },
+                  animate: { opacity: 1, transition: { delay: 0.9, staggerChildren: 0.015 } }
                 }}
                 initial="initial"
                 animate="animate"
@@ -288,7 +288,7 @@ export default function App() {
                 ))}
               </motion.p>
               
-              <motion.div variants={fadeIn} initial="initial" animate="animate" className="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 mb-10 text-sm md:text-base text-zinc-400 font-medium">
+              <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ duration: 0.6, delay: 0.9 }} className="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 mb-10 text-sm md:text-base text-zinc-400 font-medium">
                 <a href={mapsLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
                   <MapPin className="w-5 h-5 text-primary shrink-0" />
                   <span>{address}</span>
@@ -300,11 +300,18 @@ export default function App() {
                 </div>
               </motion.div>
               
-              <motion.div variants={fadeIn} initial="initial" animate="animate" className="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto px-4 sm:px-0">
+              <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ duration: 0.6, delay: 1.2 }} className="flex flex-col sm:flex-row gap-4 justify-center w-full sm:w-auto px-4 sm:px-0">
                 <motion.button 
                   onClick={() => setActiveTab('menu')}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-full font-semibold transition-all hover:scale-105 active:scale-95"
-                  animate={{ boxShadow: ["0px 0px 0px 0px rgba(234, 88, 12, 0)", "0px 0px 20px 5px rgba(234, 88, 12, 0.5)", "0px 0px 0px 0px rgba(234, 88, 12, 0)"] }}
+                  animate={{
+                    boxShadow: [
+                      "0px 0px 0px 0px rgba(234, 88, 12, 0)",
+                      "0px 0px 40px 15px rgba(234, 88, 12, 0.9)",
+                      "0px 0px 0px 0px rgba(234, 88, 12, 0)"
+                    ],
+                    scale: [1, 1.05, 1]
+                  }}
                   transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
                 >
                   Δείτε το Μενού
@@ -550,7 +557,14 @@ function ReviewsContent() {
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-full font-semibold transition-all hover:scale-105 active:scale-95"
-              animate={{ boxShadow: ["0px 0px 0px 0px rgba(234, 88, 12, 0)", "0px 0px 20px 5px rgba(234, 88, 12, 0.5)", "0px 0px 0px 0px rgba(234, 88, 12, 0)"] }}
+              animate={{
+                boxShadow: [
+                  "0px 0px 0px 0px rgba(234, 88, 12, 0)",
+                  "0px 0px 40px 15px rgba(234, 88, 12, 0.9)",
+                  "0px 0px 0px 0px rgba(234, 88, 12, 0)"
+                ],
+                scale: [1, 1.05, 1]
+              }}
               transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
             >
               Γράψε μια κριτική
