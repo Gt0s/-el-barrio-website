@@ -197,7 +197,7 @@ export default function App() {
               </div>
               <div className="h-px w-full bg-zinc-800" />
               <div className="flex items-center gap-6">
-                <a 
+                <a
                   href="https://www.instagram.com/elbarrio__streetfood/"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -205,13 +205,6 @@ export default function App() {
                   aria-label="Instagram"
                 >
                   <Instagram className="w-6 h-6" />
-                </a>
-                <a 
-                  href={`tel:${phoneNumber}`}
-                  className="flex items-center gap-2 text-base font-semibold hover:text-primary transition-colors"
-                >
-                  <Phone className="w-5 h-5" />
-                  {phoneNumber}
                 </a>
               </div>
             </motion.div>
