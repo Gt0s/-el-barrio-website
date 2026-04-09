@@ -14,6 +14,7 @@ type MenuItemData = {
   image?: string;
   addons?: React.ReactNode;
   category: string;
+  badge?: string;
 };
 
 const menuCategories = ['Burgers', 'Κρέπες', 'Hot Dogs & Potatoes', 'Club Sandwich & Μερίδες', 'Drinks'] as const;
@@ -74,11 +75,11 @@ const savoryAddons = (
 
 const menuItems: MenuItemData[] = [
   // Burgers
-  { category: 'Burgers', name: "Smashed Cheeseburger", price: "7,00 €", desc: "smashed beef burger, bacon, cheddar, πίκλα, αγγούρι, El Barrio κόκκινη σως", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80", addons: burgerAddons },
+  { category: 'Burgers', name: "Smashed Cheeseburger", price: "7,00 €", desc: "smashed beef burger, bacon, cheddar, πίκλα, αγγούρι, El Barrio κόκκινη σως", image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80", addons: burgerAddons, badge: "🥇 No1 στις πωλήσεις" },
   { category: 'Burgers', name: "Doubled Smashed Cheeseburger", price: "8,60 €", desc: "double smashed beef burger, bacon, cheddar, πίκλα, αγγούρι, El Barrio κόκκινη σως", image: "https://images.unsplash.com/photo-1594212691516-436f8f6c582f?auto=format&fit=crop&w=800&q=80", addons: burgerAddons },
-  { category: 'Burgers', name: "Golden Crust Chicken Burger", price: "8,00 €", desc: "handmade crust chicken, bacon, sweet chilli sauce και coleslaw", image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80", addons: burgerAddons },
+  { category: 'Burgers', name: "Golden Crust Chicken Burger", price: "8,00 €", desc: "handmade crust chicken, bacon, sweet chilli sauce και coleslaw", image: "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=800&q=80", addons: burgerAddons, badge: "🥉 No3 στις πωλήσεις" },
   { category: 'Burgers', name: "El Barrio Burger", price: "8,90 €", desc: "200gr beef burger, cheddar, bacon, iceberg και El Barrio handmade sauce", image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80", addons: burgerAddons },
-  { category: 'Burgers', name: "Truffle Double Burger", price: "8,50 €", desc: "double smashed beef burger, bacon, cheddar, truffle sauce", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80", addons: burgerAddons },
+  { category: 'Burgers', name: "Truffle Double Burger", price: "8,50 €", desc: "double smashed beef burger, bacon, cheddar, truffle sauce", image: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=800&q=80", addons: burgerAddons, badge: "🥈 No2 στις πωλήσεις" },
   
   // Κρέπες
   { category: 'Κρέπες', name: "Φυλλο Κρεπας XL + Σοκολατα", price: "3,20 €", image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80", addons: crepeAddons },
@@ -126,13 +127,18 @@ function MenuCard({ item, onClick }: { item: MenuItemData, onClick: (item: MenuI
       onClick={() => onClick(item)}
     >
       <div className="relative h-48 sm:h-56 w-full overflow-hidden bg-zinc-800">
-        <img 
-          src={item.image} 
-          alt={item.name} 
+        <img
+          src={item.image}
+          alt={item.name}
           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
           referrerPolicy="no-referrer"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-80" />
+        {item.badge && (
+          <span className="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg">
+            {item.badge}
+          </span>
+        )}
       </div>
       <div className="p-5 flex flex-col flex-grow">
         <h4 className="font-bold text-xl text-white uppercase tracking-wide group-hover:text-primary transition-colors mb-2">{item.name}</h4>

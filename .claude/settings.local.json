@@ -5,7 +5,8 @@
       "Bash(netstat -ano)",
       "Bash(taskkill:*)",
       "Bash(cmd:*)",
-      "Bash(powershell:*)"
+      "Bash(powershell:*)",
+      "Bash(curl -s http://localhost:3000/api/reviews)"
     ]
   }
 }

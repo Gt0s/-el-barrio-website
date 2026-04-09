@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, Phone, Clock, ArrowRight, Map, Instagram, Flame, Star, X, Menu as MenuIcon } from 'lucide-react';
 import Menu from './components/Menu';
 
-type Tab = 'home' | 'menu' | 'about' | 'reviews';
+type Tab = 'home' | 'menu' | 'about' | 'reviews' | 'offers';
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -112,7 +112,7 @@ export default function App() {
       <nav className="relative z-50 bg-transparent shrink-0">
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
           <button onClick={() => { setActiveTab('home'); setIsMobileMenuOpen(false); }} className="focus:outline-none">
-            <Logo className="text-2xl" />
+            <Logo className="text-[2rem]" />
           </button>
           
           {/* Mobile Menu Button */}
@@ -132,7 +132,8 @@ export default function App() {
               {[
                 { id: 'menu', label: 'Μενού' },
                 { id: 'about', label: 'Σχετικά με εμάς' },
-                { id: 'reviews', label: 'Κριτικές' }
+                { id: 'reviews', label: 'Κριτικές' },
+                { id: 'offers', label: 'Προσφορές' }
               ].map((item) => (
                 <button
                   key={item.id}
@@ -161,13 +162,6 @@ export default function App() {
               >
                 <Instagram className="w-5 h-5" />
               </a>
-              <a 
-                href={`tel:${phoneNumber}`}
-                className="flex items-center gap-2 text-sm font-semibold hover:text-primary transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                {phoneNumber}
-              </a>
             </div>
           </div>
         </div>
@@ -185,7 +179,8 @@ export default function App() {
                 {[
                   { id: 'menu', label: 'Μενού' },
                   { id: 'about', label: 'Σχετικά με εμάς' },
-                  { id: 'reviews', label: 'Κριτικές' }
+                  { id: 'reviews', label: 'Κριτικές' },
+                  { id: 'offers', label: 'Προσφορές' }
                 ].map((item) => (
                   <button
                     key={item.id}
@@ -246,7 +241,7 @@ export default function App() {
               </motion.div>
               
               <motion.h1 variants={fadeIn} initial="initial" animate="animate" transition={{ duration: 0.6, delay: 0 }} className="mb-8 flex justify-center">
-                <Logo className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl items-center" />
+                <Logo className="text-[5.4rem] sm:text-[8.1rem] md:text-[9.9rem] lg:text-[11.7rem] items-center" />
               </motion.h1>
 
               <motion.div variants={fadeIn} initial="initial" animate="animate" transition={{ duration: 0.6, delay: 0.3 }} className="flex items-center justify-center gap-3 px-5 py-2.5 rounded-full bg-zinc-900/80 border border-zinc-800 backdrop-blur-sm mb-4 shadow-lg shadow-black/20">
@@ -348,6 +343,7 @@ export default function App() {
                 {activeTab === 'menu' && <Menu />}
                 {activeTab === 'about' && <AboutContent />}
                 {activeTab === 'reviews' && <ReviewsContent />}
+                {activeTab === 'offers' && <OffersContent />}
               </div>
             </motion.div>
           )}
@@ -446,6 +442,24 @@ function AboutContent() {
   );
 }
 
+function OffersContent() {
+  return (
+    <div className="flex flex-col items-center justify-center min-h-[400px] gap-6">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.4 }}
+        className="text-center px-10 py-12 rounded-3xl bg-zinc-900/80 border border-zinc-700/60 shadow-2xl max-w-lg w-full"
+      >
+        <div className="text-5xl mb-6">🔥</div>
+        <h2 className="text-3xl font-bold text-white mb-3">Προσφορές</h2>
+        <p className="text-xl text-zinc-300 font-semibold">Συντομα κοντά σας! 🔥</p>
+        <p className="text-zinc-500 text-sm mt-3">Μείνετε συντονισμένοι για αποκλειστικές προσφορές.</p>
+      </motion.div>
+    </div>
+  );
+}
+
 function ReviewsContent() {
   const [reviews, setReviews] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -455,11 +469,12 @@ function ReviewsContent() {
     const fetchReviews = async () => {
       try {
         const res = await fetch('/api/reviews');
-        if (!res.ok) throw new Error('Failed to fetch reviews');
         const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Failed to fetch reviews');
         setReviews(data.reviews || []);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'An error occurred');
+        console.error('Reviews fetch error:', err);
       } finally {
         setLoading(false);
       }

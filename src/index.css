@@ -37,18 +37,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @layer utilities {
+  .custom-scrollbar {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
+  }
   .custom-scrollbar::-webkit-scrollbar {
-    width: 8px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: #3f3f46; /* zinc-700 */
-    border-radius: 20px;
-  }
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: #52525b; /* zinc-600 */
+    display: none; /* Chrome/Safari */
   }
 
   .hide-scrollbar-on-mobile::-webkit-scrollbar {
