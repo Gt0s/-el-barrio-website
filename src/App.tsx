@@ -179,9 +179,9 @@ export default function App() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="absolute top-20 left-0 right-0 bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 p-6 flex flex-col gap-6 lg:hidden z-50 shadow-2xl"
+              className="absolute top-20 left-0 right-0 bg-black/90 backdrop-blur-md border-b border-zinc-800 p-6 flex flex-col gap-6 lg:hidden z-50 shadow-2xl"
             >
-              <div className="flex flex-col gap-4 font-semibold text-lg">
+              <div className="flex flex-col font-semibold text-lg divide-y divide-zinc-700/60">
                 {[
                   { id: 'menu', label: 'Μενού' },
                   { id: 'about', label: 'Σχετικά με εμάς' },
@@ -193,7 +193,7 @@ export default function App() {
                       setActiveTab(item.id as Tab);
                       setIsMobileMenuOpen(false);
                     }}
-                    className={`text-left py-2 transition-colors ${activeTab === item.id ? 'text-primary' : 'text-zinc-300 hover:text-white'}`}
+                    className={`text-left py-3 transition-colors ${activeTab === item.id ? 'text-primary' : 'text-zinc-300 hover:text-white'}`}
                   >
                     {item.label}
                   </button>
