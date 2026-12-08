@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node dist/server.js",
-    "build": "vite build && tsc server.ts --module CommonJS --outDir dist --esModuleInterop --skipLibCheck",
+    "build": "vite build && tsc server.ts --module ESNext --moduleResolution node --target ES2022 --outDir dist --esModuleInterop --skipLibCheck",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit"
