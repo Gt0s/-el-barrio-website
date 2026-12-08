@@ -63,6 +63,6 @@ Without these the site still works; only the reviews section shows an error.
 ```
  
 ---
- 
+ - Product photos are placeholder stock images from Unsplash, to be replaced with the shop's own photos
 **Dimitrios Giannatos** · [LinkedIn](https://www.linkedin.com/in/jim-gtos) · [GitHub](https://github.com/Gt0s)
  
